@@ -35,7 +35,7 @@ function ConvertTo-HumanSize {
     $units = 'B', 'KB', 'MB', 'GB', 'TB', 'PB'
     $i = 0
     while ($Bytes -ge 1024 -and $i -lt $units.Count - 1) { $Bytes /= 1024; $i++ }
-    return ('{0:N2} {1}' -f $Bytes, $units[$i])
+    return $Bytes.ToString('N2', [System.Globalization.CultureInfo]::InvariantCulture) + ' ' + $units[$i]
 }
 
 # Calcula un porcentaje con dos decimales.  Get-Percent 25 200 -> 12.50
