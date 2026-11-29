@@ -1,0 +1,5 @@
+# Los scripts de bash deben tener finales de línea LF (si no, fallan en Linux)
+*.sh   text eol=lf
+# Los scripts de PowerShell con CRLF (estilo Windows)
+*.ps1  text eol=crlf
+*.pdf  binary

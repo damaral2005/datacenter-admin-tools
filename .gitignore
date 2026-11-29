@@ -1,0 +1,5 @@
+# Backups de prueba generados localmente
+backup_*/
+*.log
+.vscode/
+.idea/
