@@ -13,20 +13,22 @@ opcion2_discos() {
     print_header "2. FILESYSTEMS / DISCOS CONECTADOS"
     require_cmd df || return
 
-    printf "\n%-28s %-8s %22s %22s %7s  %s\n" \
+    # La columna del filesystem es ancha porque los volúmenes LVM tienen
+    # nombres largos (ej: /dev/mapper/ubuntu--vg-ubuntu--lv).
+    printf "\n%-34s %-8s %22s %22s %7s  %s\n" \
         "FILESYSTEM" "TIPO" "TAMAÑO (bytes)" "LIBRE (bytes)" "%LIBRE" "MONTADO EN"
-    printf "%-28s %-8s %22s %22s %7s  %s\n" \
-        "----------------------------" "--------" "----------------------" "----------------------" "-------" "----------------"
+    printf "%-34s %-8s %22s %22s %7s  %s\n" \
+        "----------------------------------" "--------" "----------------------" "----------------------" "-------" "----------------"
 
     local count=0 fs type size avail target
     while read -r fs type size avail target; do
-        printf "%-28s %-8s %22s %22s %6s%%  %s\n" \
+        printf "%-34s %-8s %22s %22s %6s%%  %s\n" \
             "$fs" "$type" "$(format_bytes "$size")" "$(format_bytes "$avail")" \
             "$(percent "$avail" "$size")" "$target"
         count=$((count + 1))
     done < <(df -B1 --output=source,fstype,size,avail,target \
                 -x tmpfs -x devtmpfs -x squashfs -x overlay -x efivarfs 2>/dev/null \
-             | tail -n +2 | sort -u -k1,1)
+             | tail -n +2 | sort -k1,1)
 
     echo
     info "Total de filesystems: ${count}"
