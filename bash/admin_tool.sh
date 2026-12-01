@@ -47,7 +47,11 @@ main() {
     local option
     while true; do
         show_menu
-        read -r -p "   Seleccione una opción [0-5]: " option
+        # Si 'read' falla es porque se acabó la entrada (Ctrl+D o entrada
+        # redirigida): hay que salir, si no el bucle while quedaría girando.
+        if ! read -r -p "   Seleccione una opción [0-5]: " option; then
+            echo; info "Fin de la entrada. Hasta luego."; exit 0
+        fi
         case "$option" in
             1) opcion1_usuarios ;;
             2) opcion2_discos ;;

@@ -18,6 +18,18 @@ $LibDir = Join-Path $PSScriptRoot 'lib'
 . (Join-Path $LibDir 'Op4-Memoria.ps1')          # Opcion 4
 . (Join-Path $LibDir 'Op5-Backup.ps1')           # Opcion 5
 
+# Lee la opcion del menu. Se usa [Console]::ReadLine() en lugar de Read-Host
+# porque devuelve $null cuando se acaba la entrada (Ctrl+D / entrada
+# redirigida); con Read-Host el bucle while quedaria girando para siempre.
+function Read-MenuOption {
+    param([string]$Prompt)
+    Write-Host $Prompt -NoNewline
+    $linea = [Console]::ReadLine()
+    if ($null -eq $linea) { return $null }
+    if ([Console]::IsInputRedirected) { Write-Host $linea }   # eco al leer de un archivo
+    return $linea
+}
+
 function Show-Menu {
     Clear-Host
     Write-Host ''
@@ -39,7 +51,8 @@ function Show-Menu {
 
 while ($true) {
     Show-Menu
-    $option = Read-Host '   Seleccione una opcion [0-5]'
+    $option = Read-MenuOption '   Seleccione una opcion [0-5]: '
+    if ($null -eq $option) { Write-Host ''; Write-Info 'Fin de la entrada. Hasta luego.'; return }
     try {
         switch ($option.Trim()) {
             '1' { Invoke-Opcion1Usuarios }
