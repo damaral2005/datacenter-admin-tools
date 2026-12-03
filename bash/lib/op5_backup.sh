@@ -165,6 +165,17 @@ opcion5_backup() {
     fi
     rm -f /tmp/op5_cp_err.$$
 
+    # Se reafirma la fecha de los archivos que quedaron con una más reciente que
+    # la del origen. Pasa con una USB FAT32 montada en WSL: 'cp' pone la fecha con
+    # el archivo aún abierto y el sistema la cambia por la actual al cerrarlo.
+    # -nt = "más nuevo que"; touch -r copia la fecha de un archivo de referencia.
+    local rel
+    while IFS= read -r -d '' rel; do
+        if [[ "$carpeta/$rel" -nt "$origen/$rel" ]]; then
+            touch -c -r "$origen/$rel" "$carpeta/$rel" 2>/dev/null
+        fi
+    done < <(cd "$origen" && find . -type f -print0 2>/dev/null)
+
     # ------------------------------------------------------------ CATÁLOGO
     # Catálogo con el nombre de cada archivo y su fecha de última modificación.
     local catalogo="${carpeta}/catalogo.csv"
