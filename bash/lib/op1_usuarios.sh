@@ -66,46 +66,40 @@ _cargar_sesiones_systemd() {
     fi
 }
 
-# Devuelve el último login de un usuario como texto, o "Nunca ha ingresado".
-_ultimo_login() {
-    local user="$1" line
+# Extrae la fecha de una línea de lastlog2/wtmpdb/lastlog/last y la imprime como
+# AAAA-MM-DD HH:MM:SS. Se busca la fecha por su forma ("Thu Dec  3 06:00:01 2026",
+# con zona horaria opcional) y no por número de columna, porque las columnas
+# cambian: en un ingreso local el origen puede venir vacío o ser "login screen".
+# Devuelve error si la línea no tiene fecha (p.ej. "**Never logged in**").
+_extraer_fecha() {
+    local re='(Mon|Tue|Wed|Thu|Fri|Sat|Sun) +([A-Z][a-z]{2}) +([0-9]{1,2}) +([0-9]{2}:[0-9]{2}:[0-9]{2})( +[+-][0-9]{4})? +([0-9]{4})'
+    [[ "$1" =~ $re ]] || return 1
+    date -d "${BASH_REMATCH[3]} ${BASH_REMATCH[2]} ${BASH_REMATCH[6]} ${BASH_REMATCH[4]}${BASH_REMATCH[5]}"          '+%Y-%m-%d %H:%M:%S' 2>/dev/null
+}
 
-    # 1. lastlog2: formato "Username Port From Latest"
+# Devuelve el último login de un usuario como texto, o "Nunca ha ingresado".
+# LC_ALL=C hace que los comandos impriman la fecha en inglés en cualquier idioma.
+_ultimo_login() {
+    local user="$1"
+
+    # 1. lastlog2 (base SQLite)
     if command -v lastlog2 >/dev/null 2>&1; then
-        line=$(lastlog2 -u "$user" 2>/dev/null | tail -n +2)
-        if [[ -n "$line" && "$line" != *"Never logged in"* ]]; then
-            # Las últimas 5 columnas son la fecha (ej: Fri Nov 29 13:05:01 2026)
-            echo "$line" | awk '{n=NF; print $(n-4), $(n-3), $(n-2), $(n-1), $n}'
-            return
-        fi
+        _extraer_fecha "$(LC_ALL=C lastlog2 -u "$user" 2>/dev/null | tail -n +2)" && return
     fi
 
-    # 2. wtmpdb: el nuevo registro de logins (misma idea que 'last')
+    # 2. wtmpdb: el nuevo registro de logins. -F muestra la fecha/hora completa.
     if command -v wtmpdb >/dev/null 2>&1; then
-        line=$(wtmpdb last "$user" 2>/dev/null | grep -v '^wtmp' | head -n 1)
-        if [[ -n "$line" ]]; then
-            echo "$line" | awk '{print $4, $5, $6, $7}'
-            return
-        fi
+        _extraer_fecha "$(LC_ALL=C wtmpdb last -F "$user" 2>/dev/null | grep -v '^wtmp' | head -n 1)" && return
     fi
 
     # 3. lastlog clásico (/var/log/lastlog)
     if command -v lastlog >/dev/null 2>&1; then
-        line=$(lastlog -u "$user" 2>/dev/null | tail -n +2)
-        if [[ -n "$line" && "$line" != *"Never logged in"* && "$line" != *"Nunca"* ]]; then
-            # Ej: juan pts/0 192.168.1.5 Fri Nov 29 13:05:01 -0500 2026
-            echo "$line" | awk '{n=NF; print $(n-5), $(n-4), $(n-3), $(n-2), $(n-1), $n}'
-            return
-        fi
+        _extraer_fecha "$(LC_ALL=C lastlog -u "$user" 2>/dev/null | tail -n +2)" && return
     fi
 
     # 4. last (/var/log/wtmp). -F muestra la fecha/hora completa.
     if command -v last >/dev/null 2>&1; then
-        line=$(last -F -n 1 "$user" 2>/dev/null | head -n 1)
-        if [[ -n "$line" && "$line" != wtmp* ]]; then
-            echo "$line" | awk '{print $4, $5, $6, $7, $8}'
-            return
-        fi
+        _extraer_fecha "$(LC_ALL=C last -F -n 1 "$user" 2>/dev/null | grep -v '^wtmp' | head -n 1)" && return
     fi
 
     # 5 y 6. Caché de systemd (loginctl + journalctl)
