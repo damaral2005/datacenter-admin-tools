@@ -83,8 +83,7 @@ datacenter-admin-tools/
 │       └── Op5-Backup.ps1          # Opción 5
 └── docs/
     ├── pruebas.md                  # Matriz de pruebas
-    ├── capturas/                   # Capturas de pantalla
-    └── *.pdf                       # Asignación de tareas del equipo
+    └── capturas/                   # Capturas de pantalla
 ```
 
 Cada opción vive en su propio archivo: el menú principal solo carga los módulos (`source` en BASH,
@@ -303,14 +302,11 @@ Las dos carpetas `backup_...` son de dos backups distintos: el segundo no sobres
 
 ## Equipo y distribución del trabajo
 
-> **Pendiente:** reemplazar por los nombres y códigos reales de los tres integrantes antes de la
-> entrega.
-
 | Integrante | Código | Responsabilidad |
 |------------|--------|-----------------|
-| Integrante 1 | — | Estructura del proyecto, menús, utilidades comunes, opciones 1 y 2 (BASH y PowerShell), README base |
-| Integrante 2 | — | Opciones 3 y 4 (BASH y PowerShell) — ver [`docs/Parte2_Integrante2.pdf`](docs/Parte2_Integrante2.pdf) |
-| Integrante 3 | — | Opción 5 (BASH y PowerShell), documentación final y pruebas integrales — ver [`docs/Parte3_Integrante3.pdf`](docs/Parte3_Integrante3.pdf) |
+| Daniel Martinez (Integrante 1) | A00404992 | Estructura del proyecto, menús, utilidades comunes, opciones 1 y 2 (BASH y PowerShell), README base |
+| Ismael Barrionuevo (Integrante 2) | A00403480 | Opciones 3 y 4 (BASH y PowerShell) |
+| Luis Lopez (Integrante 3) | A00405100 | Opción 5 (BASH y PowerShell), documentación final y pruebas integrales |
 
 Cada integrante implementó sus opciones en las **dos** herramientas, para poder responder preguntas
 del profesor sobre BASH y sobre PowerShell.
