@@ -305,8 +305,8 @@ Las dos carpetas `backup_...` son de dos backups distintos: el segundo no sobres
 | Integrante | Código | Responsabilidad |
 |------------|--------|-----------------|
 | Daniel Martinez (Integrante 1) | A00404992 | Estructura del proyecto, menús, utilidades comunes, opciones 1 y 2 (BASH y PowerShell), README base |
-| Ismael Barrionuevo (Integrante 2) | A00403480 | Opciones 3 y 4 (BASH y PowerShell) |
-| Luis Lopez (Integrante 3) | A00405100 | Opción 5 (BASH y PowerShell), documentación final y pruebas integrales |
+| Luis Lopez (Integrante 2) | A00405100 | Opciones 3 y 4 (BASH y PowerShell) |
+| Ismael Barrionuevo (Integrante 3) | A00403480 | Opción 5 (BASH y PowerShell), documentación final y pruebas integrales |
 
 Cada integrante implementó sus opciones en las **dos** herramientas, para poder responder preguntas
 del profesor sobre BASH y sobre PowerShell.
