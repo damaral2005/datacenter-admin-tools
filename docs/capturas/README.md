@@ -1,9 +1,8 @@
 # Capturas de pantalla
 
-Faltan por tomar: hay que ejecutar cada herramienta en su sistema y guardar aquí las imágenes
-con estos nombres, para que los enlaces del README principal funcionen.
+Imágenes usadas en el [README principal](../../README.md#capturas-de-pantalla).
 
-| Archivo | Qué debe mostrar |
+| Archivo | Qué muestra |
 |---------|------------------|
 | `bash-menu.png` | El menú de la herramienta BASH |
 | `bash-op1.png` | Opción 1: usuarios y último ingreso |
@@ -17,10 +16,4 @@ con estos nombres, para que los enlaces del README principal funcionen.
 | `ps-op3.png` | Opción 3 en PowerShell |
 | `ps-op4.png` | Opción 4 en PowerShell |
 | `ps-op5.png` | Opción 5 en PowerShell |
-| `catalogo-csv.png` | El `catalogo.csv` abierto, mostrando nombres y fechas de modificación |
-
-Conviene además una captura del contenido de la USB con dos carpetas `backup_..._<fecha>`
-distintas, para demostrar que un backup no sobrescribe al anterior.
-
-**En Linux:** la tecla `Impr Pant` o `gnome-screenshot -w`.
-**En Windows:** `Win + Shift + S`, o `Alt + Impr Pant` para capturar solo la ventana.
+| `catalogo-csv.png` | Las dos carpetas de backup en la USB y el contenido de `catalogo.csv` |

@@ -230,9 +230,51 @@ tiene una precisión de 2 segundos).
 
 ## Capturas de pantalla
 
-Las capturas van en [`docs/capturas/`](docs/capturas/), con el menú y cada una de las cinco
-opciones en las dos herramientas. Ver las instrucciones de nombrado en
-[`docs/capturas/README.md`](docs/capturas/README.md).
+Tomadas el 3 de diciembre de 2026 con las herramientas en ejecución: BASH en Ubuntu 26.04 (WSL) y
+PowerShell 5.1 en Windows 11. Las opciones 3 y 5 usan una memoria USB real de 8 GB (`E:` en Windows,
+`/mnt/e` en Linux) y una carpeta de datos de prueba.
+
+### Menú principal
+
+| BASH | PowerShell |
+|:----:|:----------:|
+| ![Menú principal (BASH)](docs/capturas/bash-menu.png) | ![Menú principal (PowerShell)](docs/capturas/ps-menu.png) |
+
+### Opción 1: usuarios y último ingreso
+
+| BASH | PowerShell |
+|:----:|:----------:|
+| ![Opción 1: usuarios y último ingreso (BASH)](docs/capturas/bash-op1.png) | ![Opción 1: usuarios y último ingreso (PowerShell)](docs/capturas/ps-op1.png) |
+
+### Opción 2: filesystems y discos, en bytes
+
+| BASH | PowerShell |
+|:----:|:----------:|
+| ![Opción 2: filesystems y discos, en bytes (BASH)](docs/capturas/bash-op2.png) | ![Opción 2: filesystems y discos, en bytes (PowerShell)](docs/capturas/ps-op2.png) |
+
+### Opción 3: los diez archivos más grandes
+
+| BASH | PowerShell |
+|:----:|:----------:|
+| ![Opción 3: los diez archivos más grandes (BASH)](docs/capturas/bash-op3.png) | ![Opción 3: los diez archivos más grandes (PowerShell)](docs/capturas/ps-op3.png) |
+
+### Opción 4: memoria libre y swap en uso
+
+| BASH | PowerShell |
+|:----:|:----------:|
+| ![Opción 4: memoria libre y swap en uso (BASH)](docs/capturas/bash-op4.png) | ![Opción 4: memoria libre y swap en uso (PowerShell)](docs/capturas/ps-op4.png) |
+
+### Opción 5: backup a la USB con catálogo
+
+| BASH | PowerShell |
+|:----:|:----------:|
+| ![Opción 5: backup a la USB con catálogo (BASH)](docs/capturas/bash-op5.png) | ![Opción 5: backup a la USB con catálogo (PowerShell)](docs/capturas/ps-op5.png) |
+
+### El catálogo del backup
+
+Las dos carpetas `backup_...` son de dos backups distintos: el segundo no sobrescribe al primero.
+
+![Contenido de catalogo.csv](docs/capturas/catalogo-csv.png)
 
 ## Limitaciones conocidas
 

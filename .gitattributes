@@ -3,3 +3,5 @@
 # Los scripts de PowerShell con CRLF (estilo Windows)
 *.ps1  text eol=crlf
 *.pdf  binary
+
+*.png  binary
