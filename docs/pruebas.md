@@ -11,12 +11,14 @@ Universidad Icesi — Sistemas Operacionales
 | PowerShell (sintaxis y lógica) | PowerShell 7 sobre Linux: validación del *parser* de los 7 archivos `.ps1` y prueba de la opción 5 con un simulador de `Win32_LogicalDisk` |
 | Windows | Windows 11 con PowerShell 5.1, sin privilegios de administrador (3 de diciembre de 2026) |
 
-> **Pendiente:** probar la opción 5 con una **memoria USB real**. En Windows se probó copiando a una
-> carpeta del disco, y la detección de la USB solo con un simulador.
+> **Opción 5 con una memoria USB real** (3 de diciembre de 2026): SanDisk Cruzer Glide de 8 GB en
+> FAT32. PowerShell la detectó como `E:` en Windows 11; BASH se probó en Ubuntu 26.04 sobre WSL, con
+> la USB montada en `/mnt/e`. En ambos casos se compararon el contenido y las fechas de los 5
+> archivos contra el origen. La detección por `lsblk` (`TRAN=usb`) no se puede comprobar en WSL.
 
 ## Resultados
 
-Leyenda: ✅ probado y correcto · (carpeta) = destino en una carpeta del disco, no en una USB real
+Leyenda: ✅ probado y correcto
 
 | Prueba | BASH | PowerShell |
 |--------|:----:|:----------:|
@@ -27,14 +29,14 @@ Leyenda: ✅ probado y correcto · (carpeta) = destino en una carpeta del disco,
 | Opción 3: top 10 con ruta completa y tamaño en bytes | ✅ | ✅ |
 | Opción 3: ruta inexistente / vacía da error | ✅ | ✅ |
 | Opción 4: memoria libre y swap en uso, en bytes y porcentaje | ✅ | ✅ |
-| Opción 5: backup a USB + `catalogo.csv` correcto | ✅ | ✅ (carpeta) |
-| Opción 5: se copian subcarpetas, archivos con espacios y archivos ocultos | ✅ | ✅ (carpeta) |
-| Opción 5: se conservan las fechas de modificación | ✅ | ✅ (carpeta) |
+| Opción 5: backup a USB + `catalogo.csv` correcto | ✅ | ✅ |
+| Opción 5: se copian subcarpetas, archivos con espacios y archivos ocultos | ✅ | ✅ |
+| Opción 5: se conservan las fechas de modificación | ✅ | ✅ |
 | Opción 5: directorio de origen vacío / inexistente / que es un archivo da error | ✅ | ✅ |
 | Opción 5: USB inexistente o sin permiso de escritura da error | ✅ | ✅ |
 | Opción 5: espacio insuficiente da error | ✅ | ✅ |
 | Opción 5: destino dentro del origen da error | ✅ | ✅ |
-| Opción 5: FAT32 con un archivo de más de 4 GB da error | n/a | ✅ (simulado) |
+| Opción 5: FAT32 con un archivo de más de 4 GB da error | n/a | ✅ |
 | Opción 5: dos backups seguidos no se sobrescriben | ✅ | ✅ |
 | Opción 0: sale correctamente | ✅ | ✅ |
 
@@ -70,6 +72,7 @@ del nombre queda duplicada, que es la forma correcta de escaparla en CSV).
 | 5 | Los nombres largos de volúmenes LVM desalineaban la tabla de la opción 2 | `bash/lib/op2_discos.sh` | Se amplió la columna a 34 caracteres |
 | 6 | La opción 1 mostraba una fecha de hace meses para el usuario actual, porque Windows no actualiza `LastLogon` en las cuentas Microsoft | `powershell/lib/Op1-Usuarios.ps1` | Se compara con el inicio de la sesión vigente (`Win32_LogonSession`) y se usa la fecha más reciente |
 | 7 | La fecha obtenida con `last` salía cortada en ingresos locales (p. ej. `seat0 login screen`), porque se leía por número de columna | `bash/lib/op1_usuarios.sh` | La fecha se busca por su forma con una expresión regular |
+| 8 | Los archivos copiados a una USB FAT32 montada en WSL quedaban con la fecha actual, aunque `cp` usa `--preserve=timestamps` | `bash/lib/op5_backup.sh` | Después de copiar se reafirma la fecha del origen con `touch -r` |
 
 ## Cómo repetir las pruebas
 

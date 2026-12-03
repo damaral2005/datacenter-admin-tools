@@ -211,6 +211,8 @@ tiene una precisión de 2 segundos).
   **No se usa `cp -a`** a propósito: `cp -a` intenta copiar dueño y permisos, algo que FAT32 y
   exFAT (el formato típico de una USB) no soportan, y la copia fallaría. Una alternativa sería
   `rsync -rt`.
+- Después de copiar se reafirma la fecha con `touch -r` en los archivos que quedaron más nuevos que
+  el origen. Ocurre con una USB FAT32 montada en WSL, donde la fecha que pone `cp` se pierde.
 - El catálogo se genera con `find -printf '%P\t%f\t%TY-%Tm-%Td %TH:%TM:%.2TS\t%s\n'`, donde `%P` es
   la ruta relativa al origen, `%f` el nombre del archivo, `%s` el tamaño y la expresión `%T...` la
   fecha de última modificación (mtime). `awk` convierte esa salida a CSV duplicando las comillas
@@ -253,7 +255,8 @@ opciones en las dos herramientas. Ver las instrucciones de nombrado en
   también puede listar otros medios removibles o montajes en `/mnt`, y por eso se pide confirmar el
   punto de montaje en lugar de adivinarlo.
 - **WSL:** `lsblk` no reporta `TRAN=usb` para los discos pasados desde Windows, así que la opción 5
-  no los detecta automáticamente; hay que escribir el punto de montaje a mano (`/mnt/e`). Para la
+  no los detecta automáticamente; hay que montar la USB
+  (`sudo mkdir -p /mnt/e && sudo mount -t drvfs E: /mnt/e`) y escribir el punto de montaje (`/mnt/e`). Para la
   demostración es mejor una máquina virtual o Linux real.
 
 ## Equipo y distribución del trabajo
