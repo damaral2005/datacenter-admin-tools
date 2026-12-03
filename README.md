@@ -107,7 +107,7 @@ ninguna existe en todas las distribuciones; se usa la primera que responda:
 | Orden | Fuente | De dónde lee |
 |-------|--------|--------------|
 | 1 | `lastlog2 -u <usuario>` | base SQLite (Ubuntu 24.10+ / Debian 13) |
-| 2 | `wtmpdb last <usuario>` | base SQLite del nuevo registro de logins |
+| 2 | `wtmpdb last -F <usuario>` | base SQLite del nuevo registro de logins |
 | 3 | `lastlog -u <usuario>` | `/var/log/lastlog` |
 | 4 | `last -F -n 1 <usuario>` | `/var/log/wtmp` |
 | 5 | `loginctl show-session <id> -p Timestamp` | systemd-logind (sesiones vigentes) |
@@ -119,6 +119,9 @@ ninguna existe en todas las distribuciones; se usa la primera que responda:
 
 **PowerShell:** `Get-LocalUser`, que entrega la propiedad `LastLogon`. Si el cmdlet no está
 disponible se usa CIM: `Win32_UserAccount` combinado con `Win32_NetworkLoginProfile`.
+Windows **no actualiza `LastLogon` cuando se ingresa con una cuenta Microsoft** (PIN, huella, etc.),
+así que esa fecha se compara con el inicio de la sesión vigente del usuario (`Win32_LogonSession` +
+`Win32_LoggedOnUser`) y se muestra la más reciente.
 
 ### 2. Filesystems y discos
 
@@ -235,8 +238,9 @@ opciones en las dos herramientas. Ver las instrucciones de nombrado en
   systemd. `loginctl` solo conoce las **sesiones vigentes** y `journalctl` depende de cuánto journal
   se conserve en el disco, así que una cuenta que ingresó hace mucho y cuyo journal ya rotó puede
   aparecer como "Nunca ha ingresado". Sin `sudo` también pueden faltar fechas.
-- **Opción 1 (PowerShell):** `LastLogon` de `Get-LocalUser` solo cubre las cuentas **locales**; las
-  cuentas de dominio y las cuentas Microsoft no aparecen con su fecha.
+- **Opción 1 (PowerShell):** solo se listan las cuentas **locales** del equipo, no las de dominio. En
+  las cuentas Microsoft la fecha correcta sale de la sesión vigente: si el usuario no tiene una
+  sesión abierta, se muestra `LastLogon`, que puede estar desactualizado.
 - **Opción 3:** en un disco grande la búsqueda puede tardar varios minutos, porque hay que recorrer
   todo el árbol de directorios para poder ordenar por tamaño. Sin privilegios, las carpetas sin
   permiso de lectura se omiten en silencio (BASH avisa al final).
